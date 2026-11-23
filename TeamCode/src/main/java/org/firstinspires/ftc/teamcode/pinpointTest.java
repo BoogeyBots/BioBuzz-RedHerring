@@ -30,12 +30,14 @@ public class pinpointTest extends LinearOpMode {
         );
 
         pinpoint.resetPosAndIMU();
+        pinpoint.update();
         telemetry.addLine("Calibrating don't touch the robot");
         telemetry.update();
 
         waitForStart();
 
         while (opModeIsActive()) {
+            pinpoint.update();
             Pose2D pos = pinpoint.getPosition();
             telemetry.addData("Device Status", pinpoint.getDeviceStatus());
             telemetry.addData("X Encoder", pinpoint.getEncoderX());
