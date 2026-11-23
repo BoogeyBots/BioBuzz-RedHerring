@@ -9,11 +9,21 @@ import com.pedropathing.revhub.localizers.RevHubIMU;
 import com.pedropathing.revhub.localizers.ThreeWheelIMUConfig;
 import com.pedropathing.revhub.drivetrains.MecanumConfig;
 import com.pedropathing.revhub.localizers.ThreeWheelIMULocalizer;
+import com.pedropathing.revhub.localizers.TwoWheelConfig;
+import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.pedropathing.revhub.localizers.PinpointConfig;
+import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+
+import java.util.OptionalDouble;
+
 public class Constants {
+
+
     public static Follower create(HardwareMap hardwareMap) {
         return null;
     }
@@ -28,24 +38,17 @@ public class Constants {
         c.backRightDirection.set(DcMotorSimple.Direction.REVERSE);
     });
 
-    public static ThreeWheelIMUConfig localizerConfig = new ThreeWheelIMUConfig(c -> {
-        c.leftEncoderName.set("MSF");
-        c.rightEncoderName.set("MSS");
-        c.strafeEncoderName.set("MDS");
-        c.imuName.set("imu");
-        c.imu.set(new RevHubIMU(new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
-        )));
-        c.leftPodY.set(-0.0);
-        c.rightPodY.set(-57.583332525103145);
-        c.strafePodX.set(-378.8074069638231);
-        c.forwardTicksToInches.set(0.25843339204297494);
-        c.strafeTicksToInches.set(0.027338573088474993);
-        c.turnTicksToRadians.set(0.19042460466324437);
-        c.leftEncoderDirection.set(Encoder.REVERSE);
-        c.rightEncoderDirection.set(Encoder.FORWARD);
-        c.strafeEncoderDirection.set(Encoder.FORWARD);
+    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
+        c.name.set("pinpoint");
+        c.ticksPerUnit.set(OptionalDouble.of(0.0));
+        c.xPodOffset.set(5703.911786417323);
+        c.yPodOffset.set(-0.0);
+        c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
+        c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        c.globalDistanceUnit.set(DistanceUnit.INCH);
+        c.offsetUnits.set(DistanceUnit.INCH);
     });
+
+
 
 }
