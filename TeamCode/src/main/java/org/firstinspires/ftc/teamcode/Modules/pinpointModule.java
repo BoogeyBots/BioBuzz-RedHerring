@@ -6,20 +6,31 @@ import com.pedropathing.math.Pose;
 
 public class pinpointModule {
     public static void look(Follower follower, String alliance) {
+        if (follower == null) return;
+
         Pose current = follower.pose();
-        double currentX = current.x(), currentY = current.y();
-        double targetY = (currentX <= 72 ? 57 : 87);
-        double targetX = 0; //Checks robot alliance :X axis, knows if it has to aim at red or blue hive : at rear or front hive
-        if (alliance.equalsIgnoreCase("BLUE")) targetX = 85;
-        else if (alliance.equalsIgnoreCase("RED")) targetX = 59;
-        else telemetry.addLine("Alliance not found");
+        double currentX = current.x();
+        double currentY = current.y();
+
+        double targetY = (currentX <= 72.0) ? 57.0 : 87.0;
+        double targetX;
+
+        if ("BLUE".equalsIgnoreCase(alliance)) {
+            targetX = 85.0;
+        } else if ("RED".equalsIgnoreCase(alliance)) {
+            targetX = 59.0;
+        } else {
+            if (telemetry != null) {
+                telemetry.addLine("Alliance not found");
+            }
+            return;
+        }
 
         double heading = Math.atan2(
-                targetY - current.y(),
-                targetX - current.x()
+                targetY - currentY,
+                targetX - currentX
         );
 
-        follower.hold(new Pose(current.x(), current.y(), heading));
+        follower.hold(new Pose(currentX, currentY, heading));
     }
 }
-
