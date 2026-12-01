@@ -32,5 +32,21 @@ public class pinpointModule {
         );
 
         follower.hold(new Pose(currentX, currentY, heading));
+
+
     }
+
+    public static void reset(Follower follower) {
+        Pose current = follower.pose();
+        double currentX = current.x();
+        double currentY = current.y();
+        double cornerX = (currentX <= 72.0) ? 0.0 : 144.0;
+        double cornerY = (currentY <= 72.0) ? 0.0 : 144.0;
+        double quarterTurn = Math.PI / 2.0; // = cati radiani reprezinta 90 de grade
+        double snappedHeading = Math.round(current.heading() / quarterTurn) * quarterTurn;
+
+        follower.setPose(new Pose(cornerX, cornerY, snappedHeading));
+    }
+    // public static void hardreset(Follower follower) {telemetry.addLine("Function not Configured");}
+    // in cazul unei decalari catastrofale, folosesc hardreset cu robotul indreptat spre axa Y in coordonata 0, 0
 }
