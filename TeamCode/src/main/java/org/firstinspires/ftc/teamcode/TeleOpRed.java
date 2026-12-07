@@ -23,7 +23,7 @@ public class TeleOpRed extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.right_trigger > 0) {
-            pinpointModule.look(follower, "RED");
+            pinpointModule.look(follower, "BLUE");
         } else if (gamepad1.b) {
             pinpointModule.reset(follower);
         } else {

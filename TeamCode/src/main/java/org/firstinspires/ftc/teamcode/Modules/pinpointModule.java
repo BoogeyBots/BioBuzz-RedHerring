@@ -12,7 +12,7 @@ public class pinpointModule {
         double currentX = current.x();
         double currentY = current.y();
 
-        double targetY = (currentX <= 72.0) ? 57.0 : 87.0;
+        double targetY = (currentY <= 72.0) ? 57.0 : 87.0;
         double targetX;
 
         if ("BLUE".equalsIgnoreCase(alliance)) {
